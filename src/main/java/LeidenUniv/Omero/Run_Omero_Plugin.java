@@ -38,7 +38,7 @@ import ij.gui.GenericDialog;
  * #Todo some plugins added
  */
 
-@Plugin(type = Command.class, menuPath = "Test>RunPlugin")
+@Plugin(type = Command.class, menuPath = "Plugins>LeidenUniv>OMERO>Run OMERO Plugin")
 public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand implements DialogListener {
 	private String[][] plugins;
 	private int prevFchoice=0,Fchoice=0;
@@ -102,9 +102,7 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
 	public void run() {
 		String cmnd=getCmnd();
         //plugin was chosen, now we run the corresponding code
-        if (cmnd.equalsIgnoreCase("getImage Area Mean Stdev")){ // this was just for testing. not actually implemented.
-        	getImageAreaMean();
-        } else if (cmnd.equalsIgnoreCase("Open Omero Dataset")) {
+        if (cmnd.equalsIgnoreCase("Open Omero Dataset")) {
         	IJ.showMessage("This plugin is not suitable for use in this manner\nThis can only be used to download a dataset into FIJI");
         } else if (cmnd.equalsIgnoreCase("Run Omero Plugin")) {
         	IJ.showMessage("Circular referencing not allowed");
@@ -360,86 +358,40 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
         //combineResults.show("Results");
 	}
 	
-	private void getImageAreaMean() {
-		OMEROServer server = new OMEROServer(getServer(), getPort());
-		String host=server.host;
-		final OMEROCredentials credentials = new OMEROCredentials(getUser(), getPassword());
-		credentials.setEncrypted(true);ArrayList<Integer> meas = new ArrayList<Integer>();
-		meas.add(ResultsTable.AREA);
-		meas.add(ResultsTable.STD_DEV);
-		meas.add(ResultsTable.MEAN);
-    	// gets images from the dataset, 
-    	//getOmeroDatasetAndAttachData om = new getOmeroDatasetAndAttachData();
-		OmeroConnectAndAttach<T> ocad = new OmeroConnectAndAttach<T>(); 
-    	//needs to be split to seperately analyse each image
-        //ArrayList<ImagePlus> imps = om.getDatasetImages();
-    	//instead we get the collection
-    	Collection<ImageData> images=null;
-		try {
-			images = ocad.getImages(credentials, host, server);
-		} catch (Exception e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		};
-		
-    	ResultsTable combineResults=ResultsTable.getResultsTable();
-    	if (images!=null){
-        	Iterator<ImageData> image = images.iterator(); 
-        	if (combineResults ==null) {
-        		combineResults = new ResultsTable();
-        	}
-        	int counter=0;  
-            while (image.hasNext()) {
-            	counter++;
-                ImageData data = image.next();
-                setLogWindowSizeAndLocation();
-                IJ.log("Loading image "+counter+" of "+images.size());
-                // here we load all single images, can be too much data
-                try {
-                	ImagePlus timp = ocad.openImagePlus(data.getId(), data);
-	                ResultsTable rt2 = getImageData.getSingleImageResultsTable(timp, meas);
-	                rt2.addResults();
-                } catch (Exception e) {
-                	 IJ.log("Error Loading image "+counter+" of "+images.size());
-                	 IJ.log(e.getMessage());
-                    	StackTraceElement[] t = e.getStackTrace();
-                    	for (int i=0;i<t.length;i++){
-                    		IJ.log(t[i].toString());
-                    	}
-                }
-            	// here we have the image, and we can analyse and attach data}
-
-            }
-        }
-        combineResults.show("Results");
-		ocad.attachDataToDataset(combineResults,1);
-	}
 	
 	private String getCmnd() {
 		ImageJ imageJ = IJ.getInstance();
         MenuBar b = imageJ.getMenuBar();
-        Menu m = b.getMenu(5);
+        Menu m = b.getMenu(5); // This gets the 6th menu, which normally is plugins
         String cmnd="";
 		for (int i=0;i<m.getItemCount();i++){
 			if (m.getItem(i).getLabel().equals("LeidenUniv")){ //meaning we read all plugins from LeidenUniv
 				MenuItem cmi=m.getItem(i); // these most likely need to go in a list that gets adapted if we change the first group
 				// this would mean we can just adapt the plugins we want to work with for omero
 				Menu lu =(Menu)cmi;
-				String [] submenus = new String[lu.getItemCount()];
+				// determine menu count
+				String [] submenus = new String[lu.getItemCount()]; // Might need to check for plugins in the root of this folder
 				plugins = new String[lu.getItemCount()][];
 				MenuItem[][] pluginItems = new MenuItem[lu.getItemCount()][];
+				IJ.log(""+lu.getItemCount());
 				for (int j=0;j<lu.getItemCount();j++){
+					
 					submenus[j]=lu.getItem(j).getLabel();
-					MenuItem omp=lu.getItem(j);
-					Menu ompm =(Menu)omp; // this goes wrong now? why
-					MenuItem[] omeitems = new MenuItem[ompm.getItemCount()];
-					String [] OmeroList = new String[ompm.getItemCount()];
-					for (int k=0;k<ompm.getItemCount();k++){
-						omeitems[k]=ompm.getItem(k);
-						OmeroList[k]=ompm.getItem(k).getLabel();
+					if (submenus[j]!="-") { // checks if there are seperators present
+						MenuItem omp=lu.getItem(j);
+						Menu ompm =(Menu)omp; // this goes wrong now? why // this fails on the seperation bar, because there is no submenu
+						MenuItem[] omeitems = new MenuItem[ompm.getItemCount()];
+						String [] OmeroList = new String[ompm.getItemCount()];
+						for (int k=0;k<ompm.getItemCount();k++){
+							omeitems[k]=ompm.getItem(k);
+							OmeroList[k]=ompm.getItem(k).getLabel();
+						}
+						plugins[j]=OmeroList;
+						pluginItems[j]=omeitems;
+					} else {
+						plugins[j]=new String[]{"-"};
+						pluginItems[j] = new MenuItem[0];
 					}
-					plugins[j]=OmeroList;
-					pluginItems[j]=omeitems;		
 				}
 				GenericDialog gd = new GenericDialog("Choose your plugin");
 				gd.addChoice("Choose plugin folder",submenus,submenus[0]);

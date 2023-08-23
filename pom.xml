@@ -13,15 +13,15 @@
 	</parent>
 
 	<groupId>LeidenUniv.OMERO</groupId>        <!-- FIXME: Your organization groupId here -->
-	<artifactId>Imagej2omero</artifactId> <!-- FIXME: Your project artifactId here   -->
-	<version>0.1.0</version>
+	<artifactId>LeidenUniv_OMERO</artifactId> <!-- FIXME: Your project artifactId here   -->
+	<version>0.5.2</version>
 	<name>Imagej2 OMero</name>  
-	<description>Connecting OMERO to ImageJ2</description> <!-- FIXME: Your project description here   -->
+	<description>A Maven project implementing an ImageJ command by NVvM.</description> <!-- FIXME: Your project description here   -->
 	<url>https://gitlab.services.universiteitleiden.nl/willemsejj/leidenunivomero</url>                   <!-- FIXME: Your project website here       -->
 	<inceptionYear>2023</inceptionYear>                                        <!-- FIXME: Your project starting year here -->
 	<organization>
-		<name>Leiden University</name>           <!-- FIXME: Your organization name here    -->
-		<url>https://www.leidenuniv.nl.nl/</url> <!-- FIXME: Your organization website here -->
+		<name>Netherlands Cancer Institute</name>           <!-- FIXME: Your organization name here    -->
+		<url>https://www.nki.nl/</url> <!-- FIXME: Your organization website here -->
 	</organization>
 	<licenses>
 		<license>                         <!-- FIXME: Your license here -->
@@ -34,9 +34,9 @@
 	<developers>
 		<!-- See https://imagej.net/Team -->
 		<developer>
-			<id>willemsejj</id>                                          <!-- FIXME: Your GitHub handle here -->
-			<name>Joost Willemse</name>                            <!-- FIXME: Your name here          -->
-			<url>https://gitlab.services.universiteitleiden.nl/willemsejj/leidenunivomero</url> <!-- FIXME: Your website here       -->
+			<id>rharkes</id>                                          <!-- FIXME: Your GitHub handle here -->
+			<name>Rolf Harkes</name>                            <!-- FIXME: Your name here          -->
+			<url>https://github.com/rharkes/imagej2omerotest</url> <!-- FIXME: Your website here       -->
 			<roles>
 				<role>founder</role>
 				<role>lead</role>
