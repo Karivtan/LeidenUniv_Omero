@@ -110,7 +110,7 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
         } else if (cmnd.equalsIgnoreCase("PixelCount")){
         	pixelcount();
         	IJ.log("Pixelcount done");
-        /*}   else if (cmnd.equalsIgnoreCase("Neighbourhood localization analysis")){
+        /   else if (cmnd.equalsIgnoreCase("Neighbourhood localization analysis")){
         	IJ.log("Running omero plugin");
         	getOmeroDatasetAndAttachData om = new getOmeroDatasetAndAttachData();
         	Collection<ImageData> images = om.getImageCollection(); // this gives the version error
@@ -165,7 +165,7 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
 	                }
 	            }
             }
-        	IJ.log("Done unning omero plugin");*/
+        	IJ.log("Done unning omero plugin");
         } else if (cmnd.equalsIgnoreCase("PI Hoechst Quantification")) {
         	IJ.log("Running quantification");
         	getOmeroDatasetAndAttachData om = new getOmeroDatasetAndAttachData();
