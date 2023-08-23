@@ -1,0 +1,390 @@
+2023-06-22 11:45:39,799 [Worker-6: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
+2023-06-22 11:47:46,878 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update started
+2023-06-22 11:47:55,678 [Worker-38: Updating Maven Dependencies] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.FISH:LeidenUniv_FISH:0.1.0-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\pom.xml.
+2023-06-22 11:47:55,862 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.Tools:LeidenUniv_Tools:1.1.3-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\new project tools from git\LeidenUniv_Tools\pom.xml.
+2023-06-22 11:48:02,238 [Worker-28: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.FISH:LeidenUniv_FISH:0.1.0-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\pom.xml.
+2023-06-22 11:48:02,239 [Worker-36: Updating Maven Dependencies] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.FISH:LeidenUniv_FISH:0.1.0-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\pom.xml.
+2023-06-22 11:48:02,329 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:02,329 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:02,330 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:02,330 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:02,330 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:02,330 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:02,331 [Worker-27: Update Maven projects configuration] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:02,334 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:05,768 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:05,769 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\new project tools from git\LeidenUniv_Tools
+2023-06-22 11:48:05,943 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 8f398b6f7f0d846e9d435f8d4917caad9b0e5863 at timestamp: 1687427285738
+2023-06-22 11:48:06,087 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:06,741 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:06,742 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:06,742 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.esotericsoftware.kryo.*
+2023-06-22 11:48:06,742 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.esotericsoftware.minlog.*
+2023-06-22 11:48:06,742 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.esotericsoftware.reflectasm.*
+2023-06-22 11:48:06,742 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.google.inject.*
+2023-06-22 11:48:06,743 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: jnr.ffi.*
+2023-06-22 11:48:06,743 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:06,743 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:06,743 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:06,743 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.jetbrains.kotlin.daemon.common.*
+2023-06-22 11:48:06,743 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:06,743 [Worker-28: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:06,745 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:06,745 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:06,754 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:06,755 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH
+2023-06-22 11:48:06,851 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 24de1793eb0a3f8fbcccfb2671b6641f78045f9c at timestamp: 1687427286754
+2023-06-22 11:48:06,935 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:07,112 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:07,116 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 1 resource
+2023-06-22 11:48:07,538 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:07,538 [Worker-28: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\src\test\resources
+2023-06-22 11:48:07,638 [Worker-27: Update Maven projects configuration] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /new project tools from git_LeidenUniv_Tools/src/main/java
+2023-06-22 11:48:07,643 [Worker-27: Update Maven projects configuration] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding resource folder /new project tools from git_LeidenUniv_Tools/src/main/resources
+2023-06-22 11:48:07,687 [Worker-27: Update Maven projects configuration] INFO  o.e.m.j.i.AbstractJavaProjectConfigurator - Adding source folder /new project tools from git_LeidenUniv_Tools/src/test/java
+2023-06-22 11:48:07,919 [Worker-27: Update Maven projects configuration] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update completed for 1 poms: local refresh takes 0,00 sec, refresh facades takes 11,00 sec, update config takes 9,00 sec 
+2023-06-22 11:48:08,827 [Worker-31: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.Omero:LeidenUniv_OMERO:0.1.1-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivOmero\LeidenUniv_Omero\pom.xml.
+2023-06-22 11:48:11,847 [Worker-27: Updating Maven Dependencies] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.FISH:LeidenUniv_FISH:0.1.0-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\pom.xml.
+2023-06-22 11:48:12,067 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - io.scif:scifio-jai-imageio:jar:1.1.1 was not found in file://C:/Users/willemsejj/.m2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of repository has elapsed or updates are forced
+
+Try downloading the file manually from the project website.
+
+Then, install it using the command: 
+    mvn install:install-file -DgroupId=io.scif -DartifactId=scifio-jai-imageio -Dversion=1.1.1 -Dpackaging=jar -Dfile=/path/to/file
+
+Alternatively, if you host your own repository you can deploy the file there: 
+    mvn deploy:deploy-file -DgroupId=io.scif -DartifactId=scifio-jai-imageio -Dversion=1.1.1 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+Path to dependency: 
+	1) LeidenUniv.Omero:LeidenUniv_OMERO:jar:0.1.1-SNAPSHOT
+	2) repository.io.scif:scifio:jar:0.37.3
+	3) io.scif:scifio-jai-imageio:jar:1.1.1
+
+
+  io.scif:scifio-jai-imageio:jar:1.1.1
+
+from the specified remote repositories:
+  repository (file://C:/Users/willemsejj/.m2, releases=true, snapshots=true),
+  central (https://repo.maven.apache.org/maven2, releases=true, snapshots=false)
+
+2023-06-22 11:48:12,076 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - net.imagej:imagej-common:jar:0.33.0 was not found in file://C:/Users/willemsejj/.m2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of repository has elapsed or updates are forced
+
+Try downloading the file manually from the project website.
+
+Then, install it using the command: 
+    mvn install:install-file -DgroupId=net.imagej -DartifactId=imagej-common -Dversion=0.33.0 -Dpackaging=jar -Dfile=/path/to/file
+
+Alternatively, if you host your own repository you can deploy the file there: 
+    mvn deploy:deploy-file -DgroupId=net.imagej -DartifactId=imagej-common -Dversion=0.33.0 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+Path to dependency: 
+	1) LeidenUniv.Omero:LeidenUniv_OMERO:jar:0.1.1-SNAPSHOT
+	2) repository.io.scif:scifio:jar:0.37.3
+	3) net.imagej:imagej-common:jar:0.33.0
+
+
+  net.imagej:imagej-common:jar:0.33.0
+
+from the specified remote repositories:
+  repository (file://C:/Users/willemsejj/.m2, releases=true, snapshots=true),
+  central (https://repo.maven.apache.org/maven2, releases=true, snapshots=false)
+
+2023-06-22 11:48:12,086 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - net.imglib2:imglib2-cache:jar:1.0.0-beta-13 was not found in file://C:/Users/willemsejj/.m2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of repository has elapsed or updates are forced
+
+Try downloading the file manually from the project website.
+
+Then, install it using the command: 
+    mvn install:install-file -DgroupId=net.imglib2 -DartifactId=imglib2-cache -Dversion=1.0.0-beta-13 -Dpackaging=jar -Dfile=/path/to/file
+
+Alternatively, if you host your own repository you can deploy the file there: 
+    mvn deploy:deploy-file -DgroupId=net.imglib2 -DartifactId=imglib2-cache -Dversion=1.0.0-beta-13 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+Path to dependency: 
+	1) LeidenUniv.Omero:LeidenUniv_OMERO:jar:0.1.1-SNAPSHOT
+	2) repository.io.scif:scifio:jar:0.37.3
+	3) net.imglib2:imglib2-cache:jar:1.0.0-beta-13
+
+
+  net.imglib2:imglib2-cache:jar:1.0.0-beta-13
+
+from the specified remote repositories:
+  repository (file://C:/Users/willemsejj/.m2, releases=true, snapshots=true),
+  central (https://repo.maven.apache.org/maven2, releases=true, snapshots=false)
+
+2023-06-22 11:48:12,088 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.esotericsoftware.kryo.*
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.esotericsoftware.minlog.*
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.esotericsoftware.reflectasm.*
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: com.google.inject.*
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: jnr.ffi.*
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:12,089 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:12,090 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:12,090 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.jetbrains.kotlin.daemon.common.*
+2023-06-22 11:48:12,090 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:12,097 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find net.imagej:pom-imagej:pom:17.0.0:compile at null
+2023-06-22 11:48:12,098 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find repository.io.scif:scifio:jar:0.37.3:provided at null
+2023-06-22 11:48:12,099 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:29.0.0-beta-2:compile at null
+2023-06-22 11:48:12,112 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - io.scif:scifio-jai-imageio:jar:1.1.1 was not found in file://C:/Users/willemsejj/.m2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of repository has elapsed or updates are forced
+
+Try downloading the file manually from the project website.
+
+Then, install it using the command: 
+    mvn install:install-file -DgroupId=io.scif -DartifactId=scifio-jai-imageio -Dversion=1.1.1 -Dpackaging=jar -Dfile=/path/to/file
+
+Alternatively, if you host your own repository you can deploy the file there: 
+    mvn deploy:deploy-file -DgroupId=io.scif -DartifactId=scifio-jai-imageio -Dversion=1.1.1 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+Path to dependency: 
+	1) LeidenUniv.Omero:LeidenUniv_OMERO:jar:0.1.1-SNAPSHOT
+	2) repository.io.scif:scifio:jar:0.37.3
+	3) io.scif:scifio-jai-imageio:jar:1.1.1
+
+
+  io.scif:scifio-jai-imageio:jar:1.1.1
+
+from the specified remote repositories:
+  repository (file://C:/Users/willemsejj/.m2, releases=true, snapshots=true),
+  central (https://repo.maven.apache.org/maven2, releases=true, snapshots=false)
+
+2023-06-22 11:48:12,114 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - net.imagej:imagej-common:jar:0.33.0 was not found in file://C:/Users/willemsejj/.m2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of repository has elapsed or updates are forced
+
+Try downloading the file manually from the project website.
+
+Then, install it using the command: 
+    mvn install:install-file -DgroupId=net.imagej -DartifactId=imagej-common -Dversion=0.33.0 -Dpackaging=jar -Dfile=/path/to/file
+
+Alternatively, if you host your own repository you can deploy the file there: 
+    mvn deploy:deploy-file -DgroupId=net.imagej -DartifactId=imagej-common -Dversion=0.33.0 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+Path to dependency: 
+	1) LeidenUniv.Omero:LeidenUniv_OMERO:jar:0.1.1-SNAPSHOT
+	2) repository.io.scif:scifio:jar:0.37.3
+	3) net.imagej:imagej-common:jar:0.33.0
+
+
+  net.imagej:imagej-common:jar:0.33.0
+
+from the specified remote repositories:
+  repository (file://C:/Users/willemsejj/.m2, releases=true, snapshots=true),
+  central (https://repo.maven.apache.org/maven2, releases=true, snapshots=false)
+
+2023-06-22 11:48:12,116 [Worker-31: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - net.imglib2:imglib2-cache:jar:1.0.0-beta-13 was not found in file://C:/Users/willemsejj/.m2 during a previous attempt. This failure was cached in the local repository and resolution is not reattempted until the update interval of repository has elapsed or updates are forced
+
+Try downloading the file manually from the project website.
+
+Then, install it using the command: 
+    mvn install:install-file -DgroupId=net.imglib2 -DartifactId=imglib2-cache -Dversion=1.0.0-beta-13 -Dpackaging=jar -Dfile=/path/to/file
+
+Alternatively, if you host your own repository you can deploy the file there: 
+    mvn deploy:deploy-file -DgroupId=net.imglib2 -DartifactId=imglib2-cache -Dversion=1.0.0-beta-13 -Dpackaging=jar -Dfile=/path/to/file -Durl=[url] -DrepositoryId=[id]
+
+Path to dependency: 
+	1) LeidenUniv.Omero:LeidenUniv_OMERO:jar:0.1.1-SNAPSHOT
+	2) repository.io.scif:scifio:jar:0.37.3
+	3) net.imglib2:imglib2-cache:jar:1.0.0-beta-13
+
+
+  net.imglib2:imglib2-cache:jar:1.0.0-beta-13
+
+from the specified remote repositories:
+  repository (file://C:/Users/willemsejj/.m2, releases=true, snapshots=true),
+  central (https://repo.maven.apache.org/maven2, releases=true, snapshots=false)
+
+2023-06-22 11:48:12,118 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:12,119 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:12,162 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:12,162 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivOmero\LeidenUniv_Omero
+2023-06-22 11:48:12,318 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: e5a0377067144c7d95293609c34275e0ca7ece94 at timestamp: 1687427292162
+2023-06-22 11:48:12,419 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:12,424 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:12,424 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 1 resource
+2023-06-22 11:48:12,639 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Parsing SciJava annotations
+2023-06-22 11:48:12,684 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:12,684 [Worker-31: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivOmero\LeidenUniv_Omero\src\test\resources
+2023-06-22 11:48:13,144 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:13,144 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH
+2023-06-22 11:48:13,291 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 24de1793eb0a3f8fbcccfb2671b6641f78045f9c at timestamp: 1687427293144
+2023-06-22 11:48:13,400 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:13,403 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:13,404 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 11:48:13,408 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:13,408 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\src\test\resources
+2023-06-22 11:48:13,821 [Worker-22: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.Teaching:LeidenUniv_Teaching:0.0.1-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTeaching\LeidenUniv_Teaching\pom.xml.
+2023-06-22 11:48:13,866 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:13,867 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:13,867 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:13,867 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:13,867 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:13,867 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:13,867 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:13,868 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:13,878 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:13,878 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTeaching\LeidenUniv_Teaching
+2023-06-22 11:48:13,971 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 426cf62325d9544a31cd557ec11459300414c1fc at timestamp: 1687427293877
+2023-06-22 11:48:14,066 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:14,068 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:14,075 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 392 resources
+2023-06-22 11:48:14,454 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:14,454 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTeaching\LeidenUniv_Teaching\src\test\resources
+2023-06-22 11:48:14,793 [Worker-22: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.Tools:LeidenUniv_Tools:1.1.3-SNAPSHOT @ F:\OneDrive - Universiteit Leiden\gitlabrepos\toosl download\LeidenUniv_Tools\pom.xml.
+2023-06-22 11:48:14,844 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:14,844 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:14,844 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:14,844 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:14,844 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:14,844 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:14,844 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:14,846 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:14,852 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:14,852 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\toosl download\LeidenUniv_Tools
+2023-06-22 11:48:14,943 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 8f398b6f7f0d846e9d435f8d4917caad9b0e5863 at timestamp: 1687427294852
+2023-06-22 11:48:15,033 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:15,036 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:15,036 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 1 resource
+2023-06-22 11:48:15,041 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:15,041 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\toosl download\LeidenUniv_Tools\src\test\resources
+2023-06-22 11:48:15,226 [Worker-22: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.Tools:LeidenUniv_Tools:1.1.7 @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTools\LeidenUniv_Toolsv2\pom.xml.
+2023-06-22 11:48:15,250 [Worker-22: Building] INFO  o.e.m.c.i.p.WorkspaceClassifierResolverManager - Resolving P/LeidenUniv_FISH: LeidenUniv.FISH:LeidenUniv_FISH:0.1.0-SNAPSHOT with classifier  to /LeidenUniv_FISH/target/classes
+2023-06-22 11:48:15,328 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:15,329 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:15,329 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:15,329 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:15,329 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:15,329 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:15,329 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find LeidenUniv.FISH:LeidenUniv_FISH:jar:0.1.0-SNAPSHOT:compile at null
+2023-06-22 11:48:15,330 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:15,333 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:15,338 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:15,338 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTools\LeidenUniv_Toolsv2
+2023-06-22 11:48:15,444 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 069303829a0a32fcac501799d4018ae1a7235835 at timestamp: 1687427295338
+2023-06-22 11:48:15,545 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:15,548 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:15,548 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 1 resource
+2023-06-22 11:48:15,551 [Worker-22: Building] INFO  o.e.m.c.i.p.WorkspaceClassifierResolverManager - Resolving P/LeidenUniv_FISH: LeidenUniv.FISH:LeidenUniv_FISH:0.1.0-SNAPSHOT with classifier  to /LeidenUniv_FISH/target/classes
+2023-06-22 11:48:15,554 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:15,554 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTools\LeidenUniv_Toolsv2\src\test\resources
+2023-06-22 11:48:15,719 [Worker-22: Building] INFO  o.e.m.c.i.l.LifecycleMappingFactory - Using org.eclipse.m2e.jdt.JarLifecycleMapping lifecycle mapping for MavenProject: LeidenUniv.Tracking:LeidenUniv_Tracking:1.2.0 @ F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTracking\LeidenUniv_Tracking\pom.xml.
+2023-06-22 11:48:21,697 [Worker-25: Download sources and javadoc] INFO  o.e.m.c.i.e.AbstractTransferListenerAdapter - Downloaded https://maven.scijava.org/content/repositories/releases/ome/jxrlib-all/0.2.1/jxrlib-all-0.2.1-javadoc.jar
+2023-06-22 11:48:21,722 [Worker-25: Download sources and javadoc] ERROR o.e.m.j.internal.DownloadSourcesJob - Could not download javadoc for ome:jxrlib-all:0.2.1
+org.eclipse.core.runtime.CoreException: Could not resolve artifact ome:jxrlib-all:jar:javadoc:0.2.1
+	at org.eclipse.m2e.core.internal.embedder.MavenImpl.lambda$6(MavenImpl.java:587)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.executeBare(MavenExecutionContext.java:364)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:227)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:213)
+	at org.eclipse.m2e.core.internal.embedder.MavenImpl.resolve(MavenImpl.java:556)
+	at org.eclipse.m2e.core.internal.embedder.MavenImpl.resolve(MavenImpl.java:541)
+	at org.eclipse.m2e.jdt.internal.DownloadSourcesJob.download(DownloadSourcesJob.java:308)
+	at org.eclipse.m2e.jdt.internal.DownloadSourcesJob.downloadAttachments(DownloadSourcesJob.java:294)
+	at org.eclipse.m2e.jdt.internal.DownloadSourcesJob.downloadMaven(DownloadSourcesJob.java:252)
+	at org.eclipse.m2e.jdt.internal.DownloadSourcesJob.downloadFilesAndPopulateToUpdate(DownloadSourcesJob.java:220)
+	at org.eclipse.m2e.jdt.internal.DownloadSourcesJob.lambda$0(DownloadSourcesJob.java:149)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.executeBare(MavenExecutionContext.java:364)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:274)
+	at org.eclipse.m2e.core.internal.embedder.MavenExecutionContext.execute(MavenExecutionContext.java:213)
+	at org.eclipse.m2e.core.embedder.IMaven.execute(IMaven.java:294)
+	at org.eclipse.m2e.jdt.internal.DownloadSourcesJob.run(DownloadSourcesJob.java:149)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+2023-06-22 11:48:22,897 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:22,897 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:22,897 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:22,897 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:22,898 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:22,898 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:22,921 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:22,936 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find sc.fiji:Fiji_Plugins:jar:3.1.2:compile at null
+2023-06-22 11:48:22,941 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.framagit.mcib3d:mcib3d-core:jar:4.0.93:compile at null
+2023-06-22 11:48:22,949 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:vecmath:jar:1.6.0-scijava-2:compile at null
+2023-06-22 11:48:22,960 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find com.github.mcib3d:mcib3d-plugins:jar:344b50080e:compile at null
+2023-06-22 11:48:23,018 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:23,746 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:23,746 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTracking\LeidenUniv_Tracking
+2023-06-22 11:48:23,879 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 91d764a1dd04e0109a76d9a1276df465a1933ecf at timestamp: 1687427303746
+2023-06-22 11:48:23,963 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:23,966 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:23,967 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 3 resources
+2023-06-22 11:48:23,993 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:23,993 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTracking\LeidenUniv_Tracking\src\test\resources
+2023-06-22 11:48:26,088 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:26,088 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: META-INF/versions/*/module-info
+2023-06-22 11:48:26,088 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.hadoop.yarn.*.package-info
+2023-06-22 11:48:26,088 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.apache.spark.unused.UnusedStubClass
+2023-06-22 11:48:26,089 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.hibernate.stat.ConcurrentStatisticsImpl
+2023-06-22 11:48:26,089 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: org.junit.runner.Runner
+2023-06-22 11:48:26,089 [Worker-22: Building] WARN  o.e.m.c.i.embedder.EclipseLogger - Could not find org.scijava:pom-scijava:pom:28.0.0:compile at null
+2023-06-22 11:48:26,091 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Adding ignore: module-info
+2023-06-22 11:48:26,099 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:26,099 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\new project tools from git\LeidenUniv_Tools
+2023-06-22 11:48:26,330 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 8f398b6f7f0d846e9d435f8d4917caad9b0e5863 at timestamp: 1687427306099
+2023-06-22 11:48:26,462 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:26,465 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:26,466 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 1 resource
+2023-06-22 11:48:26,478 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:26,479 [Worker-22: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\new project tools from git\LeidenUniv_Tools\src\test\resources
+2023-06-22 11:48:27,530 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 11:48:27,531 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH
+2023-06-22 11:48:27,686 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 24de1793eb0a3f8fbcccfb2671b6641f78045f9c at timestamp: 1687427307530
+2023-06-22 11:48:27,841 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 11:48:27,845 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:27,848 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 1 resource
+2023-06-22 11:48:27,857 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 11:48:27,858 [Worker-33: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\src\test\resources
+2023-06-22 13:01:59,697 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:01:59,697 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH
+2023-06-22 13:01:59,805 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 24de1793eb0a3f8fbcccfb2671b6641f78045f9c at timestamp: 1687431719696
+2023-06-22 13:01:59,890 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:01:59,893 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:01:59,893 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:01:59,896 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:01:59,896 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivFish\LeidenUniv_FISH\src\test\resources
+2023-06-22 13:01:59,935 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:01:59,935 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivOmero\LeidenUniv_Omero
+2023-06-22 13:02:00,024 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: e5a0377067144c7d95293609c34275e0ca7ece94 at timestamp: 1687431719935
+2023-06-22 13:02:00,112 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:02:00,116 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,116 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:02:00,117 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Parsing SciJava annotations
+2023-06-22 13:02:00,152 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,152 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivOmero\LeidenUniv_Omero\src\test\resources
+2023-06-22 13:02:00,168 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:02:00,168 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTeaching\LeidenUniv_Teaching
+2023-06-22 13:02:00,270 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 426cf62325d9544a31cd557ec11459300414c1fc at timestamp: 1687431720168
+2023-06-22 13:02:00,357 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:02:00,360 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,360 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:02:00,364 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,364 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTeaching\LeidenUniv_Teaching\src\test\resources
+2023-06-22 13:02:00,381 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:02:00,381 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\toosl download\LeidenUniv_Tools
+2023-06-22 13:02:00,470 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 8f398b6f7f0d846e9d435f8d4917caad9b0e5863 at timestamp: 1687431720381
+2023-06-22 13:02:00,556 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:02:00,558 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,559 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:02:00,561 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,561 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\toosl download\LeidenUniv_Tools\src\test\resources
+2023-06-22 13:02:00,576 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:02:00,576 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTools\LeidenUniv_Toolsv2
+2023-06-22 13:02:00,659 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 069303829a0a32fcac501799d4018ae1a7235835 at timestamp: 1687431720575
+2023-06-22 13:02:00,747 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:02:00,749 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,749 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:02:00,751 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,752 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTools\LeidenUniv_Toolsv2\src\test\resources
+2023-06-22 13:02:00,777 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:02:00,777 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTracking\LeidenUniv_Tracking
+2023-06-22 13:02:00,862 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 91d764a1dd04e0109a76d9a1276df465a1933ecf at timestamp: 1687431720777
+2023-06-22 13:02:00,951 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:02:00,953 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,953 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:02:00,956 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:00,956 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\LeidenUnivTracking\LeidenUniv_Tracking\src\test\resources
+2023-06-22 13:02:00,996 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Executing: cmd.exe /X /C "git rev-parse --verify HEAD"
+2023-06-22 13:02:00,996 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Working directory: F:\OneDrive - Universiteit Leiden\gitlabrepos\new project tools from git\LeidenUniv_Tools
+2023-06-22 13:02:01,084 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildNumber: 8f398b6f7f0d846e9d435f8d4917caad9b0e5863 at timestamp: 1687431720996
+2023-06-22 13:02:01,172 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Storing buildScmBranch: master
+2023-06-22 13:02:01,175 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:01,175 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Copying 0 resource
+2023-06-22 13:02:01,179 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - Using 'UTF-8' encoding to copy filtered resources.
+2023-06-22 13:02:01,179 [Worker-42: Building] INFO  o.e.m.c.i.embedder.EclipseLogger - skip non existing resourceDirectory F:\OneDrive - Universiteit Leiden\gitlabrepos\new project tools from git\LeidenUniv_Tools\src\test\resources
+2023-06-23 13:58:15,293 [Worker-2: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is out-of-date. Trying to update.
