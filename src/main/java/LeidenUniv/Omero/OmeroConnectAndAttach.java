@@ -59,6 +59,7 @@ import omero.ServerError;
 import omero.api.RawFileStorePrx;
 import omero.gateway.Gateway;
 import omero.gateway.SecurityContext;
+import omero.gateway.ServerInformation;
 import omero.gateway.exception.DSAccessException;
 import omero.gateway.exception.DSOutOfServiceException;
 import omero.gateway.facility.BrowseFacility;
@@ -119,6 +120,8 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	private Gateway mygateway;
 	private OMEROServer Oserver;
 	private OMEROSession session;
+	private ExperimenterData ED;
+	private ServerInformation si;
 	String host;
 	@Parameter
 	private String server = "localhost";
@@ -206,12 +209,16 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 			host=h;
 			mygateway = connectToOMERO(Oserver, oc);
 	        browser = mygateway.getFacility(BrowseFacility.class);
-	        ExperimenterData user = mygateway.getLoggedInUser();
-	        cUid= user.getId();
-	        List<GroupData> lgd = user.getGroups(); // get all groups you have access to
+	        ED = mygateway.getLoggedInUser();
+	        si = new ServerInformation (h,4064);
+	        
+	        cUid= ED.getId();
+	        List<GroupData> lgd = ED.getGroups(); // get all groups you have access to
 	        GroupData gd1= lgd.get(0);
 	        ctx = new SecurityContext(gd1.getId());
-	        Set<GroupData> groupset = browser.getAvailableGroups(ctx, user);
+	        ctx.setExperimenter(ED);
+	        ctx.setServerInformation(si);
+	        Set<GroupData> groupset = browser.getAvailableGroups(ctx, ED);
 	        groupsetarray = groupset.toArray();
 
 //	        Iterator<GroupData> gIt=lgd.iterator(); 
@@ -323,7 +330,7 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	        gd.addDialogListener(this);
 	        gd.addChoice("Group", gSortedNames,gSortedNames[0]);
 	        // here we can add user
-	        gd.addChoice("User", uSortedNames,user.getUserName());
+	        gd.addChoice("User", uSortedNames,ED.getUserName());
 	        gd.addChoice("Project", pSortedNames,pSortedNames[0]);
 	        gd.addChoice("Dataset", SortedSets,SortedSets[0]); //nullpointer? 
 	        prevpchoice=-1;
@@ -393,6 +400,7 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	        	IJ.showMessage("This Dataset contains no Images");
 	        	return null;
 	        }
+	        
 	        return images;
 	    }
 	@Override
@@ -436,6 +444,8 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 							}
 							//IJ.log(gString);
 							ctx = new SecurityContext(gIds[guchoice]);
+					        ctx.setExperimenter(ED);
+					        ctx.setServerInformation(si);
 							cUid = uIds[uuchoice]; // error sometimes?
 							
 							GroupData grd2= (GroupData)groupsetarray[guchoice];
@@ -505,6 +515,9 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 							int guchoice =Arrays.asList(gNames).indexOf(gString);
 							//IJ.log(gString);
 							ctx = new SecurityContext(gIds[guchoice]);
+					        ctx.setExperimenter(ED);
+					        ctx.setServerInformation(si);
+
 					        pjd = browser.getProjects(ctx, cUid);//, user.getId());
 					        // this does not work with the user id present
 					        //pArr=pjd.toArray();
@@ -689,11 +702,14 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	}
 	public void attachDataToImage(ResultsTable rt, int stringcolumns, DataObject target) {
 		TableData omeroTable=convertResultsTable(rt,stringcolumns);
-       	
+       	//IJ.log(omeroTable.toString());
        	// The way things are added are via TablesFacility
        	try {
        		final TablesFacility tablesFacility = mygateway.getFacility(TablesFacility.class);
        		//tablesFacility.addTable(ctx, (DatasetData)dsda[schoice], "Dataset Summary", omeroTable);
+       		//IJ.log(ctx.toString());
+       		//IJ.log(target.toString());
+       		//IJ.log(omeroTable.toString());
        		tablesFacility.addTable(ctx, target, "Image Data", omeroTable);
        	} catch (Exception e) {
        		IJ.log(e.getMessage());
@@ -705,22 +721,25 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
     }
 	public TableData convertResultsTable(ResultsTable rt, int stringcolumns) {
 		String [] headings5 = new String[stringcolumns];
-    	headings5 = rt.getHeadings();
+		//String [] headingtitles = new String[stringcolumns];
+    	headings5 = rt.getHeadings(); // returns some nulls which crashes the upload
+    	//headingtitles = rt.getHeadingsAsVariableNames();
     	TableDataColumn[] tdc = new TableDataColumn[headings5.length];
     	//Double[][] data2omero=new Double[rt.size()][headings5.length-1]; seems to be the wrong way around?
     	Object[][] data2omero=new Object[headings5.length][rt.getCounter()]; 
     	for (int i=0;i<headings5.length;i++) {
-    		if (i<stringcolumns) {
-    			int size=0;
+    		//IJ.log(headingtitles[i]);
+    		if (i<stringcolumns) { // for the string columns
+    			//int size=0;
     			// here we could optimize the string lenghts
-    			for (int k=0;k<rt.getCounter();k++) {
+    			/*for (int k=0;k<rt.getCounter();k++) {
             		if (rt.getStringValue(headings5[i], k).length()>size) {
             			size= rt.getStringValue(headings5[i], k).length();
             		}
-    			}
+    			}*/
     			// now we have the max length
     			//the column can be created using the right size.
-    			//tdc[i]=new TableDataColumn(headings5[i],headings5[i], i, String.class);
+    			tdc[i]=new TableDataColumn(headings5[i],headings5[i], i, String.class);
     			String [] strings = new String [rt.getCounter()];
     			for (int j=0;j<rt.getCounter();j++) {
         			String da =rt.getStringValue(headings5[i], j);
@@ -728,11 +747,11 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
         			strings[j]=da;
         			//IJ.log(headings5[i+1]+" "+rt.getValue(headings5[i+1], j));
         		}
-    			StringColumn sc = new StringColumn(headings5[i], headings5[i],size,strings);
+    			//StringColumn sc = new StringColumn(headingtitles[i], headingtitles[i],size,strings);
     			//now we have the right size Stringcolumn but we cannot add that to a TableData
     			// SInce that has to be called with TableDataColumns
     			//we cannot convert StringColumn to TableDataColumn either
-//   				tdc [i] = (TableDataColumn)sc;	
+   				//tdc [i] = strings;	
     			
     		} else {
 	    		tdc[i]=new TableDataColumn(headings5[i],headings5[i], i, Double.class);

@@ -20,7 +20,7 @@ import java.awt.Toolkit;
 import java.awt.Window;
 
 import LeidenUniv.Fish.NeighbourhoodLocalizationAnalysis;
-import LeidenUniv.Fish.Pixel_counter_FIJI_v2;
+import LeidenUniv.Fish.Pixel_counter;
 import LeidenUniv.Tools.PI_Hoechst_Measurements;
 import ij.ImagePlus;
 import ij.WindowManager;
@@ -33,6 +33,7 @@ import net.imglib2.type.numeric.RealType;
 import omero.gateway.model.ImageData;
 import ij.gui.DialogListener;
 import ij.gui.GenericDialog;
+import ij.gui.Roi;
 
 /*
  * #Todo some plugins added
@@ -314,18 +315,27 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
             while (image.hasNext()) {
             	counter++;
                 ImageData data = image.next();
-                setLogWindowSizeAndLocation();
+                try {
+                	setLogWindowSizeAndLocation();
+                } catch (NullPointerException e){
+                	IJ.log("");
+                	setLogWindowSizeAndLocation();
+                }
+
                 IJ.log("Loading image "+counter+" of "+images.size());
                 // here we load all single images, can be too much data
                 try {
                 	ImagePlus timp = ocad.openImagePlus(data.getId(), data);
-                	Pixel_counter_FIJI_v2 pc = new LeidenUniv.Fish.Pixel_counter_FIJI_v2();
-//	                ResultsTable rt2 = pc.getOmeroData(timp,Channel);
-                	ResultsTable rt2 = new ResultsTable();
+            		//pc.ChannelChoice=Channel;
+	                ResultsTable rt2 = Pixel_counter.getOmeroData(timp,Channel);
+	                rt2.show("data"+counter);
+            		//Roi[] rois = pc.getRois(timp);
+            		//double []TPI=pc.getTotalPictureData(timp);
+            		//ResultsTable data = getResultsFromRois(rois,imp,TPI);
 
 	                //rt2.show("returned data");
 	                // here we need to add this data to the image
-	                ocad.attachDataToImage(rt2, 2,data);
+	                ocad.attachDataToImage(rt2, 2,data); // this fails though tables are filled?
 	                //how do we combine all the results to a total table?
 	                combineResults.incrementCounter();
 	                combineResults.addValue("Title", timp.getTitle());
@@ -373,7 +383,7 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
 				String [] submenus = new String[lu.getItemCount()]; // Might need to check for plugins in the root of this folder
 				plugins = new String[lu.getItemCount()][];
 				MenuItem[][] pluginItems = new MenuItem[lu.getItemCount()][];
-				IJ.log(""+lu.getItemCount());
+				//IJ.log(""+lu.getItemCount());
 				for (int j=0;j<lu.getItemCount();j++){
 					
 					submenus[j]=lu.getItem(j).getLabel();
