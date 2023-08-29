@@ -53,6 +53,7 @@ import net.imagej.omero.OMEROCredentials;
 import net.imagej.omero.OMEROException;
 import net.imagej.omero.OMEROServer;
 import net.imagej.omero.OMEROSession;
+import net.imagej.patcher.LegacyInjector;
 import net.imglib2.type.numeric.RealType;
 
 import omero.ServerError;
@@ -92,8 +93,12 @@ import omero.model.ProjectAnnotationLinkI;
 import omero.model.enums.ChecksumAlgorithmSHA1160;
 
 @Plugin(type = Command.class, menuPath = "Plugins>LeidenUniv>OMERO>Open Dataset")
-
 public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand implements DialogListener{
+	
+	static {
+		LegacyInjector.preinit();
+	}
+	
 	@Parameter
 	private LogService log;
 

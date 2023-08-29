@@ -113,7 +113,7 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
         }   else if (cmnd.equalsIgnoreCase("Neighbourhood localization analysis")){
         	IJ.log("Running omero plugin");
         	getOmeroDatasetAndAttachData om = new getOmeroDatasetAndAttachData();
-        	Collection<ImageData> images = om.getImageCollection(); // this gives the version error
+        	Collection<ImageData> images = om.getImageCollection(); 
         	if (images!=null){
             	Iterator<ImageData> image = images.iterator(); 
             	int counter=0; 
