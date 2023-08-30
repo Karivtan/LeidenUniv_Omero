@@ -8,7 +8,7 @@ import net.imagej.ImageJ;
 public class SmallOmeroTest extends ContextCommand{
 	
 	@Parameter
-	private String server = "localhost";
+	private String server = "omero.services.universiteitleiden.nl";
 
 	@Parameter
 	private int port = 4064;
@@ -33,7 +33,7 @@ public class SmallOmeroTest extends ContextCommand{
 		return user;
 	}
 
-	public String getPassword() {
+	private String getPassword() {
 		return password;
 	}
 	

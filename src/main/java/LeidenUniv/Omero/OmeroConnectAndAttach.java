@@ -137,19 +137,31 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	@Parameter(style = TextWidget.PASSWORD_STYLE,persist=false)
 	private String password;
 	
+	/**
+	 * @return Server
+	 */
 	public String getServer() {
 		return server;
 	}
 
+	/**
+	 * @return portnumber
+	 */
 	public int getPort() {
 		return port;
 	}
 
+	/**
+	 * @return username
+	 */ 
 	public String getUser() {
 		return user;
 	}
 
-	public String getPassword() {
+	/**
+	 * @return password
+	 */
+	private String getPassword() {
 		return password;
 	}
 	@Override
@@ -188,17 +200,26 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		}
 	}
 	
+	/**
+	 * closes the session
+	 */
 	public void closeSession() {
 		mygateway.disconnect();
 		session.close();
 	}
 	
+	/**
+	 * @param args not used, method only for testing
+	 */
 	public static void main(String[] args) {
 		ImageJ ij = new ImageJ();
 		ij.ui().showUI();
 		ij.command().run(OmeroConnectAndAttach.class, true);
 	}
 	
+	/**
+	 * @return the OmeroConnectAndAttach instance
+	 */
 	public OmeroConnectAndAttach<T> getOmeroConnection() {
 		final ImageJ ij = new ImageJ();
 		ij.ui().showUI();
@@ -206,6 +227,13 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		return this;
 	}
 
+	/**
+	 * @param oc omerocredentials
+	 * @param h hostaddress
+	 * @param s Omeroserver
+	 * @return collection of imagedata
+	 * @throws Exception
+	 */
 	public Collection<ImageData> getImages(OMEROCredentials oc, String h, OMEROServer s)
 	            throws Exception
 	    {
@@ -408,6 +436,9 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	        
 	        return images;
 	    }
+	/**
+	 * Used when selectin the right dataset
+	 */
 	@Override
 	public boolean dialogItemChanged(GenericDialog dlog, AWTEvent ev){ // this happens when something is changed in the dataset selection menu
 
@@ -634,6 +665,12 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		prevuchoice=uchoice;
 		return true;
 	}
+	/**
+	 * @param imageId the image id to be opened
+	 * @param data the connected imagedata
+	 * @return the imageplus containing the image
+	 * @throws Exception
+	 */
 	public ImagePlus openImagePlus(Long imageId, ImageData data) //should be able to construct a general class for this!
         throws Exception
     {
@@ -674,6 +711,12 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		return imp;
         
    }
+	/**
+	 * @param server Omeroserver
+	 * @param credentials Omerocredentials
+	 * @return Gateway of the connection
+	 * @throws OMEROException
+	 */
 	public Gateway connectToOMERO(OMEROServer server,OMEROCredentials credentials ) throws OMEROException{
 		
 		DefaultOMEROService service = new DefaultOMEROService();
@@ -681,6 +724,9 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		mygateway = session.getGateway();
 		return mygateway;
 	}
+	/**
+	 * @param images Shows all images in an image collection
+	 */
 	public void displayDataset(Collection<ImageData> images) {
 		if (images!=null){
         	Iterator<ImageData> image = images.iterator();
@@ -890,6 +936,12 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		} 
 	}
 	
+	/**
+	 * @param file File to attach
+	 * @param description Description of the file
+	 * @param NAME_SPACE_TO_SET the name space of the filetype you want to attach
+	 * @param datatype the type of data to set the Mimetype
+	 */ 
 	public void attachFileToProject(File file, String description, String NAME_SPACE_TO_SET, String datatype) {
 		try {
 			DataManagerFacility dm = mygateway.getFacility(DataManagerFacility.class);
@@ -962,6 +1014,9 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		rds.add(rd);
 		return rds;
 	}
+	/**
+	 * @return Arraylist of ImagePlus data
+	 */
 	public ArrayList<ImagePlus> getDatasetImages() { // First thing that is run from the main plugin
 		ArrayList<ImagePlus> imps = new ArrayList<ImagePlus>();    
         try {
@@ -1000,6 +1055,14 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	
 	
 	
+	/**
+	 * @param file The file for which to get the annotation 
+	 * @param description of the file
+	 * @param NAME_SPACE_TO_SET the name space of the filetype you want to attach
+	 * @param datatype the type of data to set the Mimetype
+	 * @param dm the datamanagerfacility that is currently in use
+	 * @return the created fileannotation for the file 
+	 */
 	public FileAnnotation getFileAnnotation(File file, String description, String NAME_SPACE_TO_SET, String datatype, DataManagerFacility dm){
 		int INC = 262144;
 		FileAnnotation fa = new FileAnnotationI();

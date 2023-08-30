@@ -65,18 +65,30 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
         logwindow.toFront();
     }
     
+    /**
+     * @return server
+     */
     public String getServer() {
 		return server;
 	}
 
+	/**
+	 * @return portnumber
+	 */
 	public int getPort() {
 		return port;
 	}
 
+	/**
+	 * @return user that is logged in
+	 */ 
 	public String getUser() {
 		return user;
 	}
 
+	/**
+	 * @return password
+	 */
 	private String getPassword() {
 		return password;
 	}
@@ -285,6 +297,9 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
 		}
 	}
 	
+	/**
+	 * runs the pixelcount plugin and adds the data to OMERO
+	 */
 	private void pixelcount() {
 		OMEROServer server = new OMEROServer(getServer(), getPort());
 		String host=server.host;
@@ -369,6 +384,9 @@ public class Run_Omero_Plugin<T extends RealType<T>> extends ContextCommand impl
 	}
 	
 	
+	/**
+	 * @return gets the command clicked in FIJI
+	 */
 	private String getCmnd() {
 		ImageJ imageJ = IJ.getInstance();
         MenuBar b = imageJ.getMenuBar();

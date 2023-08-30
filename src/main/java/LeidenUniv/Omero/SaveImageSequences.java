@@ -60,6 +60,9 @@ public class SaveImageSequences<T extends RealType<T>> extends ContextCommand {
     	
 	}
 	
+	/**
+	 * @param images the collection to download
+	 */
 	public void downLoadData (Collection<ImageData> images) {
 		if (images!=null){
         	Iterator<ImageData> image = images.iterator();
@@ -102,18 +105,30 @@ public class SaveImageSequences<T extends RealType<T>> extends ContextCommand {
     	}
 	}
 	
+	/**
+	 * @return server
+	 */
 	public String getServer() {
 		return server;
 	}
 
+	/**
+	 * @return portnumber
+	 */
 	public int getPort() {
 		return port;
 	}
 
+	/**
+	 * @return logged in user
+	 */
 	public String getUser() {
 		return user;
 	}
 
+	/**
+	 * @return password
+	 */
 	private String getPassword() {
 		return password;
 	}

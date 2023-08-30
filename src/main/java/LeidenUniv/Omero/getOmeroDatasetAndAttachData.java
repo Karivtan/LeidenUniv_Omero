@@ -104,6 +104,7 @@ import org.scijava.Context;
 /**
  * This plugin is to get a connection to OMERO, obtain an image collection and to attach data back to OMERO 
 */
+@Deprecated
 public class getOmeroDatasetAndAttachData implements DialogListener, PlugIn{
 
     // Edit value
