@@ -21,14 +21,12 @@
  *------------------------------------------------------------------------------
  */
 package LeidenUniv.Omero;
-import java.util.Collection;
 
 import org.scijava.command.Command;
 import org.scijava.plugin.Plugin;
 import ij.plugin.PlugIn;
 import net.imagej.omero.*;
 import net.imglib2.type.numeric.RealType;
-import omero.gateway.model.ImageData;
 
 /**
  * This script uses ImageJ to open a complete dataset of images
