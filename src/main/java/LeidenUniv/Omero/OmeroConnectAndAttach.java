@@ -8,6 +8,12 @@
 
 package LeidenUniv.Omero;
 
+import fr.igred.omero.Client;
+import fr.igred.omero.exception.AccessException;
+import fr.igred.omero.exception.OMEROServerError;
+import fr.igred.omero.exception.ServiceException;
+import fr.igred.omero.meta.ExperimenterWrapper;
+
 import java.awt.AWTEvent;
 import java.awt.Choice;
 import java.awt.Component;
@@ -21,6 +27,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 
@@ -32,6 +39,10 @@ import org.scijava.plugin.Parameter;
 import org.scijava.plugin.Plugin;
 import org.scijava.widget.TextWidget;
 
+import fr.igred.omero.exception.AccessException;
+import fr.igred.omero.exception.OMEROServerError;
+import fr.igred.omero.exception.ServiceException;
+import fr.igred.omero.repository.DatasetWrapper;
 import ij.ImagePlus;
 import ij.gui.DialogListener;
 import ij.gui.GenericDialog;
@@ -128,6 +139,7 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	private ExperimenterData ED;
 	private ServerInformation si;
 	String host;
+	private Client client;
 	@Parameter
 	private String server = "localhost";
 	@Parameter
@@ -224,6 +236,8 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 		final ImageJ ij = new ImageJ();
 		ij.ui().showUI();
 		ij.command().run(OmeroConnectAndAttach.class, true);
+		client = new Client(mygateway,ctx,new ExperimenterWrapper(session.getExperimenter()));
+		//client = new Client();
 		return this;
 	}
 
@@ -232,7 +246,7 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	 * @param h hostaddress
 	 * @param s Omeroserver
 	 * @return collection of imagedata
-	 * @throws Exception
+	 * @throws Exception of OmeroException
 	 */
 	public Collection<ImageData> getImages(OMEROCredentials oc, String h, OMEROServer s)
 	            throws Exception
@@ -669,7 +683,7 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	 * @param imageId the image id to be opened
 	 * @param data the connected imagedata
 	 * @return the imageplus containing the image
-	 * @throws Exception
+	 * @throws Exception of OmeroException
 	 */
 	public ImagePlus openImagePlus(Long imageId, ImageData data) //should be able to construct a general class for this!
         throws Exception
@@ -715,7 +729,7 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	 * @param server Omeroserver
 	 * @param credentials Omerocredentials
 	 * @return Gateway of the connection
-	 * @throws OMEROException
+	 * @throws OMEROException when not able to connect
 	 */
 	public Gateway connectToOMERO(OMEROServer server,OMEROCredentials credentials ) throws OMEROException{
 		
@@ -877,15 +891,6 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 	 * @param description a description of the file
 	 * @param NAME_SPACE_TO_SET the name space of the filtype you want to attach
 	 * @param datatype the type of data to set the Mimetype
-	 * @param image the image to attach it to
-	 */
-	
-	/**
-	 * @param file the file to attach
-	 * @param description a description of the file
-	 * @param NAME_SPACE_TO_SET the name space of the filtype you want to attach
-	 * @param datatype the type of data to set the Mimetype
-	 * @param image the image to attach it to
 	 */
 	public void attachFileToDataset(File file, String description, String NAME_SPACE_TO_SET, String datatype) {
 		//now we have an original File in DB and raw data uploaded.
@@ -935,7 +940,6 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
 			e.printStackTrace();
 		} 
 	}
-	
 	/**
 	 * @param file File to attach
 	 * @param description Description of the file
@@ -1051,10 +1055,6 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
         } 
         return imps;
     }
-	
-	
-	
-	
 	/**
 	 * @param file The file for which to get the annotation 
 	 * @param description of the file
@@ -1125,5 +1125,61 @@ public class OmeroConnectAndAttach<T extends RealType<T>> extends ContextCommand
      */
     public long getDatasetID() {
     	return dataChoice;
+    }
+    public long uploadImageToDataset(ImagePlus imp, Long did) {
+    	List<Long> ids = new ArrayList<>(0);
+		String title = imp.getTitle();
+		String path = IJ.getDir("temp")+ title;
+		IJ.saveAsTiff(imp, path);
+		try {
+			DatasetWrapper dataset = client.getDataset(1652l);
+			ids = dataset.importImage(client, path);
+			File f = new File(path);
+			f.delete();
+		} catch (AccessException | ServiceException | OMEROServerError | ExecutionException e) {
+			IJ.error("Could not import image: " + e.getMessage());
+		} catch (NoSuchElementException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (DSOutOfServiceException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (DSAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return ids.get(0);
+    }
+    public long uploadImageToDataset(ImagePlus imp, String path, Long did) {
+    	List<Long> ids = new ArrayList<>(0);
+		try {
+			if (client==null) {
+				client=new Client(mygateway,ctx,new ExperimenterWrapper(session.getExperimenter()));
+				//client = new Client();
+			}
+			DatasetWrapper dataset = client.getDataset(did);
+			ids = dataset.importImage(client, path);
+			File f = new File(path);
+			f.delete();
+		} catch (AccessException | ServiceException | OMEROServerError | ExecutionException e) {
+			IJ.error("Could not import image: " + e.getMessage());
+		} catch (NoSuchElementException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (DSOutOfServiceException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (DSAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return ids.get(0);
+    }
+    
+    protected Gateway getGateway() {
+    	return mygateway;
+    }
+    protected SecurityContext getCTX() {
+    	return ctx;
     }
 }

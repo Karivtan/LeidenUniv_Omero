@@ -31,7 +31,8 @@ import net.imglib2.type.numeric.RealType;
 /**
  * This script uses ImageJ to open a complete dataset of images
  */
-@Plugin(type = Command.class, menuPath = "Plugins>LeidenUniv>OMERO>Open OMERO Dataset")
+@Deprecated
+//@Plugin(type = Command.class, menuPath = "Plugins>LeidenUniv>OMERO>Open OMERO Dataset")
 public class Open_Omero_Dataset<T extends RealType<T>> extends OMEROCommand implements PlugIn{
 
 

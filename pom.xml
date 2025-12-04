@@ -14,17 +14,17 @@
 
 	<groupId>LeidenUniv.OMERO</groupId>        <!-- FIXME: Your organization groupId here -->
 	<artifactId>LeidenUniv_OMERO</artifactId> <!-- FIXME: Your project artifactId here   -->
-	<version>0.5.2</version>
+	<version>0.5.7</version>
 	<name>Imagej2 OMero</name>  
 	<description>A Maven project implementing an ImageJ command by NVvM.</description> <!-- FIXME: Your project description here   -->
 	<url>https://gitlab.services.universiteitleiden.nl/willemsejj/leidenunivomero</url>                   <!-- FIXME: Your project website here       -->
 	<inceptionYear>2023</inceptionYear>                                        <!-- FIXME: Your project starting year here -->
 	<organization>
-		<name>Netherlands Cancer Institute</name>           <!-- FIXME: Your organization name here    -->
-		<url>https://www.nki.nl/</url> <!-- FIXME: Your organization website here -->
+		<name>NVvM</name>           
+		<url>https://NVvM.microscopy.nl/</url>
 	</organization>
 	<licenses>
-		<license>                         <!-- FIXME: Your license here -->
+		<license>                         
 			<name>CC0</name>
 			<url>https://creativecommons.org/publicdomain/zero/1.0/</url>
 			<distribution>repo</distribution>
@@ -34,9 +34,23 @@
 	<developers>
 		<!-- See https://imagej.net/Team -->
 		<developer>
-			<id>rharkes</id>                                          <!-- FIXME: Your GitHub handle here -->
-			<name>Rolf Harkes</name>                            <!-- FIXME: Your name here          -->
-			<url>https://github.com/rharkes/imagej2omerotest</url> <!-- FIXME: Your website here       -->
+			<id>rharkes</id>                      
+			<name>Rolf Harkes</name>              
+			<url>https://github.com/rharkes</url> 
+			<roles>
+				<role>founder</role>
+				<role>lead</role>
+				<role>developer</role>
+				<role>debugger</role>
+				<role>reviewer</role>
+				<role>support</role>
+				<role>maintainer</role>
+			</roles>
+		</developer>
+		<developer>
+			<id>karivtan</id>                      
+			<name>joost willemse</name>            
+			<url>https://github.com/karivtan</url> 
 			<roles>
 				<role>founder</role>
 				<role>lead</role>
@@ -76,10 +90,9 @@
 	</ciManagement>
 
 	<properties>
-		<package-name>NKI.OmeroTest</package-name>                   <!-- FIXME: Your project package prefix here -->
-		<main-class>NKI.OmeroTest.OmeroTests</main-class>        <!-- FIXME: Your project main class here, or delete for none -->
+		<package-name>LeidenUniv.Omero</package-name>                   <!-- FIXME: Your project package prefix here -->
 		<license.licenseName>cc0</license.licenseName>                      <!-- FIXME: Your license-maven-plugin license code here -->
-		<license.copyrightOwners>NKI</license.copyrightOwners> <!-- FIXME: Your organization legal entity name here -->
+		<license.copyrightOwners>NVvM</license.copyrightOwners> <!-- FIXME: Your organization legal entity name here -->
 	</properties>
 
 	<repositories>
@@ -87,9 +100,24 @@
 			<id>scijava.releases</id>
 			<url>https://maven.scijava.org/content/repositories/releases/</url>
 		</repository>
+		<repository>
+			<id>Igred.repository</id>
+			<url>https://artifacts.igred.fr/releases/</url>
+		</repository>
+			<repository>
+			<id>willemsejj.updatesites</id>
+			<url>https://sites.imagej.net/Willemsejj/plugins/</url>
+		</repository>
+
 	</repositories>
 
 	<dependencies>
+		<!-- https://mvnrepository.com/artifact/fr.igred/simple-omero-client -->
+		<dependency>
+		    <groupId>fr.igred</groupId>
+		    <artifactId>simple-omero-client</artifactId>
+		    <version>5.12.1</version>
+		</dependency>
 		<dependency>
 			<groupId>net.imagej</groupId>
 			<artifactId>imagej</artifactId>

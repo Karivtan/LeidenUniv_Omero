@@ -130,13 +130,7 @@ public class getOmeroDatasetAndAttachData implements DialogListener, PlugIn{
 	private Object[] dsda;
 	private Object[] groupsetarray;
 	
-    /**
-     * Open an image using the Bio-Formats LOCI imageplusreader.
-     *
-     * @param imageId The id of the image to open
-     * @param gid The group id to which the image belongs 
-     * @throws Exception
-     */
+    
 	
 	/*public Dataset openDataset(long id, ImageJ ij) throws Exception {
 		OMEROLocation ol = new OMEROLocation(HOST,PORT,Username,Password); // causing conflict issues with omero update site and the downloadable jar from omero
@@ -146,7 +140,14 @@ public class getOmeroDatasetAndAttachData implements DialogListener, PlugIn{
 		client cl = os.getClient();
 		return(dos.downloadImage(cl, id));
 	}*/
-	
+	/**
+     * Open an image using the Bio-Formats LOCI imageplusreader.
+     *
+     * @param imageId The id of the image to open
+     * @param gid The group id to which the image belongs 
+     * @throws Exception of the OMEROException class
+     * @return returns the opened ImagePlus
+     */
     public ImagePlus openImagePlus(Long imageId, Long gid)
         throws Exception
     {
@@ -1141,7 +1142,6 @@ public class getOmeroDatasetAndAttachData implements DialogListener, PlugIn{
 	 * @param description a description of the file
 	 * @param NAME_SPACE_TO_SET the name space of the filtype you want to attach
 	 * @param datatype the type of data to set the Mimetype
-	 * @param image the image to attach it to
 	 */
 	public void attachFileToDataset(File file, String description, String NAME_SPACE_TO_SET, String datatype) {
 		int INC = 262144;
